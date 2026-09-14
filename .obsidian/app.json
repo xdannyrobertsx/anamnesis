@@ -14,5 +14,7 @@
   "readableLineLength": true,
   "defaultViewMode": "preview",
   "showInlineTitle": false,
-  "attachmentFolderPath": "assets"
+  "attachmentFolderPath": "assets",
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative"
 }

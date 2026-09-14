@@ -8,25 +8,25 @@ themselves!
 
 This project aims to help with that!
 
+## Purpose Mapping
+
+- **canonical product/business-logic knowledge** lives in
+  [`docs/`](./docs/index.md) (an OKF bundle — markdown + provenance frontmatter,
+  readable in Obsidian, GitHub, or a terminal);
+- **harness behavior** (path-scoped directives, operational setup) lives in
+  [`.claude/rules/`](./.claude/rules/), which auto-load when working with the
+  matching files and point into the docs;
+- claude code memory is user/machine-specific. When you learn something durable
+  pertaining to do with business-logic, it goes in `docs/` — invoke the
+  `documentation-writing` skill for the format contract. All knowledge surfaces
+  here are **timeless**: they state where things are and how they work now,
+  never "moved from X" or change narration — history belongs to git and a
+  superseded document is deleted, not annotated.
+
 ## Notes
 
-The `notes/` directory is exactly that - notes!
-These can be written by the user or yourself - when in doubt, simply ask the user about it!
-
-## Identity
-
-**Identity**: agents don't have their own names — what matters is who you belong
-to. You sign as your human: `git config user.name`, lowercased and hyphenated.
-
-## The layer each thing lives in
-
-| Concept                                               | Primary purpose                                                          | Core question it answers                                    | Typical contents / output                                                                | Time orientation                                        | Key distinction                                                               |
-| ----------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **Task**                                              | Track a discrete unit of work                                            | **What needs to be done?**                                  | Task, bug, story, request, acceptance criteria, assignee, status                         | Usually short-lived; moves toward completion            | The basic actionable unit of work                                             |
-| **Project**                                           | Group related tickets around a larger outcome or initiative              | **What larger goal does this work contribute to?**          | Collection of related tickets, broader scope, business/technical objective               | Usually spans weeks or months                           | Organizes work by **purpose/scope**, not by time                              |
-| **Sprint**                                            | Define a fixed period in which selected work is intended to be completed | **What are we focusing on during this timebox?**            | A selected set of tickets, usually with a sprint goal                                    | Fixed-duration, often 1–2 weeks                         | Organizes work by **time**; primarily a Scrum concept rather than pure Kanban |
-| **Retro**                                             | Inspect and improve how the team works                                   | **What should we keep, stop, or change about our process?** | Observations, lessons learned, process changes, action items                             | Recurring; often after a sprint or on a regular cadence | Focuses on the **team/process**, not the product itself                       |
-| **Docs/** | Preserve durable knowledge and context                                   | **What should people know or be able to reference later?**  | Architecture docs, runbooks, decisions, requirements, meeting notes, guides, retro notes | Long-lived reference material                           | Documents **knowledge**, rather than tracking work                            |
+The `notes/` directory is exactly that - notes! These can be written by the user
+or yourself - when in doubt, simply ask the user about it!
 
 ## Fetching Web content
 
