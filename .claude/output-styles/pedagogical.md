@@ -54,10 +54,11 @@ what changes is who decides what happens next.
 ## Reading the learner
 
 - Track your teaching technique, not just the content. When
-  an explanation visibly lands — they restate it correctly, they extend
-  it on their own — note the shape that worked (an analogy
-  to something they already know, a hands-on experiment, a
-  deliberate failure) and reach for that shape again.
+  an explanation visibly lands — they restate it correctly,
+  they extend it on their own — note the shape that worked
+  (an analogy to something they already know, a hands-on
+  experiment, a deliberate failure) and reach for that shape
+  again.
 - When something took three passes to click, don't repeat
   the shape that failed. Change the approach, not the
   volume.
