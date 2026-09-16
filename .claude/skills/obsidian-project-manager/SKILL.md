@@ -49,6 +49,14 @@ in sync too, since that's the shape observed in working files, but this
 skill has not verified which of the two the plugin actually reads at render
 time. Keep both in sync to be safe.
 
+`projectId`, `taskIds`, `subtaskIds`, and `dependencies` all hold Obsidian
+wikilinks at rest, not raw ids — the plugin's frontmatter writer builds each
+one as `` `[[${path}]]` `` (or `` `[[${path}|${title}]]` `` when the link
+text and title differ), unconditionally, independent of the vault's
+`useMarkdownLinks` setting. **Write plain ids by hand** (per the field
+tables below) — the plugin normalizes them to wikilinks itself on first
+load/save, and there's no evidence it requires the wikilink form as input.
+
 ## Frontmatter: project note (`pm-project: true`)
 
 | Field | Type | Notes |
@@ -59,7 +67,7 @@ time. Keep both in sync to be safe.
 | `description` | string | |
 | `color` | hex string | e.g. `"#ffea00"` |
 | `icon` | string | a Lucide icon id, e.g. `"lucide-activity-square"` |
-| `taskIds` | string[] | ids of this project's tasks — keep in sync with each task's `projectId` |
+| `taskIds` | string[] | plain ids of this project's tasks on write — the plugin rewrites these to wikilinks (`[[_tasks/<slug>\|<title>]]`) on load/save; keep in sync with each task's `projectId` |
 | `customFields` | array | shape unconfirmed — the one project note seen used `[]` |
 | `teamMembers` | array | |
 | `savedViews` | array | |
@@ -70,20 +78,20 @@ time. Keep both in sync to be safe.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `pm-task` | bool | always `true` |
-| `projectId` | string | must match the parent project's `id` |
-| `parentId` | string \| blank | set for a subtask, blank for a top-level task |
+| `projectId` | string | plain id matching the parent project's `id` on write — the plugin rewrites it to a wikilink (`[[../<project-slug>\|<title>]]`) on load/save |
+| `parentId` | string \| blank | set for a subtask, blank for a top-level task; a blank/falsy value is treated as absent internally and may write back out as a bare `parentId:` (null) rather than `parentId: ""` — unconfirmed whether this is plugin normalization or just the YAML writer's null rendering |
 | `id` | string | 16-char lowercase alphanumeric, unique |
 | `title` | string | |
 | `type` | `"task"` \| `"milestone"` | confirmed both exist in the plugin bundle — a milestone uses a single date field and is not progress-tracked the way a task is; this skill has only exercised `"task"` |
 | `status` | string | must be one of `data.json`'s `statuses[].id` |
 | `priority` | string | must be one of `data.json`'s `priorities[].id` |
-| `start` | date string or `""` | leave blank if not yet started |
-| `due` | date string or `""` | |
+| `start` | date string or `""` | leave blank if not yet started; a quoted ISO string may lose its quotes on the plugin's next write (unconfirmed whether this is meaningful or just YAML-writer style) |
+| `due` | date string or `""` | same quoting caveat as `start` |
 | `progress` | integer 0-100 | manual in every task seen; whether it auto-rolls up from subtasks is unconfirmed |
 | `assignees` | array | |
 | `tags` | array | |
-| `subtaskIds` | string[] | |
-| `dependencies` | string[] | confirmed to exist in the bundle (drives some scheduling logic alongside the `autoSchedule` setting) — semantics untested by this skill |
+| `subtaskIds` | string[] | plain ids on write — rewritten to wikilinks when the subtask resolves to a real file (falls back to raw id otherwise) |
+| `dependencies` | string[] | plain ids on write — rewritten to wikilinks (`[[<slug>\|<title>]]`) on load/save; drives some scheduling logic alongside the `autoSchedule` setting; semantics beyond that untested by this skill |
 | `customFields` | array or object | **unconfirmed shape** — project-level examples used `[]`; a default-object snippet in the plugin bundle used `{}` for what may be a different context. Inspect a real task using custom fields before assuming either shape, or ask the user |
 | `createdAt` / `updatedAt` | ISO timestamp | |
 
@@ -120,6 +128,11 @@ python3 -c "import random, string; print(''.join(random.choice(string.ascii_lowe
 - `dependencies` / `autoSchedule` interaction (Gantt scheduling logic exists
   in the bundle; untested here).
 - `milestone` type's full field set beyond "uses a date instead of start/due."
+- Whether a blank `parentId` writing back as `parentId:` (null) instead of
+  `parentId: ""` reflects real internal normalization or is just the YAML
+  writer's usual null rendering.
+- Whether quoted ISO date strings losing their quotes on rewrite means
+  anything beyond YAML-writer style.
 
 If a task depends on one of these being right, either grep
 `.obsidian/plugins/project-manager/main.js` for the relevant key (it's a
