@@ -90,6 +90,20 @@ a thing unwritten.
   I need to find? Write that. Then stop
   — the rest is scaffolding.
 
+## Evidence Tiers
+
+**Evidence has tiers, and a person is
+one of them.**
+
+only a person settles _what something is
+meant to do_ — whether a behavior is by
+design, a **known devil**, or an error.
+Everything else is a **lead, not
+evidence**: when something is directly
+verifiable, the work becomes **deciding
+what to ask**: batch sharp questions for
+the user before asserting an answer.
+
 ## Fetching web content
 
 Use the `defuddle` skill (not raw
