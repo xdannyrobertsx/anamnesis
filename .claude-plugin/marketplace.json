@@ -1,0 +1,14 @@
+{
+  "name": "anamnesis",
+  "description": "Plugins from the anamnesis notebook.",
+  "owner": {
+    "name": "danny"
+  },
+  "plugins": [
+    {
+      "name": "anamnesis",
+      "source": "./",
+      "description": "Distill a repository's knowledge into a docs/ bundle (OKF format) that people and agents can find things in."
+    }
+  ]
+}
