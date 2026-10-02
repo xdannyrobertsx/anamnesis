@@ -1,0 +1,15 @@
+{
+  "name": "anamnesis",
+  "description": "Distill a repository's knowledge into a docs/ bundle (OKF format) that people and agents can find things in.",
+  "version": "0.1.0",
+  "author": {
+    "name": "danny"
+  },
+  "skills": [
+    "./.claude/skills/begin",
+    "./.claude/skills/documentation-writing"
+  ],
+  "agents": [
+    "./.claude/agents/doc-auditor.md"
+  ]
+}
