@@ -20,6 +20,14 @@ sources:
     resource: https://code.claude.com/docs/en/commands
     title: Claude Code docs — Commands
     last_modified: 2026-10-02T00:00:00Z
+  - id: install
+    resource: a target repository with the plugin installed from GitHub at project scope
+    title: claude plugin list and the git diff of its .claude/settings.json
+    last_modified: 2026-10-05T00:00:00Z
+  - id: cc-scopes
+    resource: https://code.claude.com/docs/en/plugins
+    title: Claude Code docs — Plugins overview
+    last_modified: 2026-10-02T00:00:00Z
   - id: cc-plugins
     resource: https://code.claude.com/docs/en/plugins/create-marketplace
     title: Claude Code docs — Create a marketplace
@@ -67,17 +75,24 @@ other by bare name, and to the bundle check by
 ## Get it
 
 - **For one session:** `claude --plugin-dir <path-to-anamnesis>`[^cc]
-- **Installed, everywhere:** add this repository as a marketplace, then
-  install the plugin by name:[^cc]
+- **Installed:** add this repository as a marketplace from GitHub, then
+  install the plugin by name:[^install]
 
   ```bash
-  claude plugin marketplace add <path-to-anamnesis-or-github-owner/repo>
+  claude plugin marketplace add xdannyrobertsx/anamnesis
   claude plugin install anamnesis@anamnesis
   ```
 
-  **Unconfirmed:** neither install command has been run against this
-  marketplace. Installing from GitHub also needs the plugin on the branch the
-  marketplace is read from.
+  Pick the scope deliberately. **Project** scope writes
+  `"enabledPlugins": {"anamnesis@anamnesis": true}` into the target
+  repository's committed `.claude/settings.json`: commit that change on its
+  own, before running `/anamnesis:begin`, so the docs diff holds only the
+  docs.[^install] Everyone who pulls it sees the plugin enabled for that
+  repository, and each still installs it on their own machine.[^scopes]
+  **User** scope enables it for you in every project on your machine.[^scopes]
+
+  **Unconfirmed:** adding the marketplace from a local path. The Claude Code
+  docs describe it;[^cc] it hasn't been run against this marketplace.
 
 ## Run it
 
@@ -118,4 +133,6 @@ without. It never commits; review the changes yourself.
 [^manifest]: cc-manifest, sections "Fields", "Path rules", and "How each key combines with its default location"
 [^skills]: cc-skills, sections "Resolve skills that share a name" and "Available string substitutions"
 [^commands]: cc-commands, the command table: `/init` is listed without the **Skill** marker; no `/begin`
+[^install]: install; `claude plugin list` showed `anamnesis@anamnesis`, Scope: project, enabled
+[^scopes]: cc-scopes, section "Understand install scopes"
 [^cc]: cc-plugins, sections "Create a marketplace" and "Test an edit to a plugin"; `--plugin-dir` from the "Create a plugin" page

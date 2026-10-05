@@ -37,6 +37,9 @@ run at all, because its guesses will be trusted.
 3. Separate locally written content from vendored or generated content
    (dependency trees, downloaded skills or plugins, build output). Audit only
    the first unless the user says otherwise, and say what you skipped.
+   Describe skipped content by what identifies it — a directory, a marker
+   file, a file count — never by values you didn't read. Reading one marker
+   file doesn't tell you what the other twenty say.
 
 Do not run anything that reaches an external system (cloud APIs, deploys,
 network calls, logins) during the audit. If a check needs one, it becomes a

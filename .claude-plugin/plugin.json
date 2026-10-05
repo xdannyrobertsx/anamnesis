@@ -1,7 +1,7 @@
 {
   "name": "anamnesis",
   "description": "Distill a repository's knowledge into a docs/ bundle (OKF format) that people and agents can find things in.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "danny"
   },
