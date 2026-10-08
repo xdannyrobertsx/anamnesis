@@ -1,9 +1,10 @@
-# Projects: when work becomes one
+# Projects: what they are
 
-`projects/` is the execution layer — status boards in the Obsidian Project
-Manager plugin format, one folder per project, one pm-task file per unit under
-`_tasks/`. The **how** (file format, valid status/priority ids, `data.json`) is
-the `obsidian-project-manager` skill's job. This rule is the **when**.
+`projects/` is the execution layer: one folder per project, one task file per
+unit under `_tasks/`, shown as a kanban board by `projects/roadmap.base`. It is
+how work survives across sessions, machines, and users. The **how** (file
+format, valid statuses and priorities, the board) is the
+`obsidian-project-tracking` skill's job. This rule is the **what**.
 
 ## How projects are organized
 
@@ -23,26 +24,27 @@ in [`docs/`](../../docs/index.md) and the project links to it.
 **Identity**: agents don't have their own names — what matters is who you belong
 to. You sign as your human: `git config user.name`, lowercased and hyphenated.
 
-## When to convert work into a project
+## What makes something a project
 
-A body of work earns a project when all three hold:
+A project is a body of work with all three of:
 
-1. It decomposes into **multiple units**, each individually closeable.
-2. It has a **defined end state** — you can say what "done" means before
-   starting.
-3. It will run long enough that "what's left?" is a question someone will
-   actually ask.
+1. **Multiple units**, each individually closeable.
+2. A **defined end state**: what "done" means is known before starting.
+3. Enough length that "what's left?" is a question someone will actually ask.
 
-One-shot fixes stay in notes. Open-ended ledgers (QA findings runs, tech-debt
-lists) stay in notes — they accrete, they don't finish.
+One-shot fixes are not projects. Open-ended ledgers (QA findings runs,
+tech-debt lists) are not projects either; they accrete, they don't finish.
+Both belong in notes.
+
+**The user decides when an endeavor becomes a project.** An agent may point out
+that work looks like one; it never creates a project unasked.
 
 ## Lifecycle
 
 1. Raw material lands in your $SCRATCHPAD — no structure demanded yet.
-2. When the batch is in and the unit decomposition is known, convert: create the
-   project folder, one task per unit, and fold the scratch note's content into
-   the proper detail note(s).
-3. Work the units; task files carry `status`, `progress`, dates, commits +
+2. When the user makes it a project, convert: create the project folder, one
+   task per unit, and fold the scratch note's content into the proper detail
+   note(s).
+3. Work the units; task files carry `status` and, in the body, commits +
    verdict summaries.
-4. On close: all tasks `done`, boxes checked in the project root file, project
-   complete!
+4. On close: every task `done` or `cancelled`, project complete!
