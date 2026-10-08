@@ -1,0 +1,47 @@
+filters:
+  and:
+    - file.inFolder("projects")
+    - file.folder.endsWith("/_tasks")
+    - file.ext == "md"
+formulas:
+  project: file.folder.split("/").slice(1, 2).join("")
+properties:
+  formula.project:
+    displayName: Project
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - todo
+      - in-progress
+      - blocked
+      - review
+      - done
+    order:
+      - title
+      - formula.project
+      - priority
+  - type: table
+    name: Off-vocabulary
+    filters:
+      or:
+        - and:
+            - status != "todo"
+            - status != "in-progress"
+            - status != "blocked"
+            - status != "review"
+            - status != "done"
+            - status != "cancelled"
+        - and:
+            - priority != "critical"
+            - priority != "high"
+            - priority != "medium"
+            - priority != "low"
+    order:
+      - file.name
+      - status
+      - priority
+      - formula.project
