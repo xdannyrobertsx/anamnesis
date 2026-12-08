@@ -1,10 +1,10 @@
 # Projects: what they are
 
-`projects/` is the execution layer: one folder per project, one task file per
-unit under `_tasks/`, shown as a kanban board by `projects/roadmap.base`. It is
-how work survives across sessions, machines, and users. The **how** (file
-format, valid statuses and priorities, the board) is the
-`obsidian-project-tracking` skill's job. This rule is the **what**.
+`backlog/` is the execution layer: a Backlog.md board with one milestone per
+project and one task per unit, read and changed through the `backlog` CLI. It
+is how work survives across sessions, machines, and users. The **how**
+(commands, valid statuses and priorities, the board) is the `project-tracking`
+skill's job. This rule is the **what**.
 
 ## How projects are organized
 
@@ -42,9 +42,10 @@ that work looks like one; it never creates a project unasked.
 ## Lifecycle
 
 1. Raw material lands in your $SCRATCHPAD — no structure demanded yet.
-2. When the user makes it a project, convert: create the project folder, one
-   task per unit, and fold the scratch note's content into the proper detail
-   note(s).
-3. Work the units; task files carry `status` and, in the body, commits +
-   verdict summaries.
-4. On close: every task `done` or `cancelled`, project complete!
+2. When the user makes it a project, convert: create the milestone, one task
+   per unit, and fold the scratch note's content into the milestone and task
+   descriptions.
+3. Work the units; tasks carry `status` and, in their notes and final summary,
+   commits + verdicts.
+4. On close: every task `done` or archived (cancelled work is archived, not
+   given a status), project complete!

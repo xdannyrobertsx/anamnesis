@@ -48,7 +48,7 @@ a thing unwritten.
   path-scoped directives and operational
   setup that auto-load with matching
   files and point into the docs.
-- **execution state** — `projects/`:
+- **execution state** — `backlog/`:
   status boards and tasks, per
   [`rules/projects.md`](./rules/projects.md).
   Knowledge a project produces goes to
