@@ -11,9 +11,7 @@ the CLI, never by editing the markdown: the CLI keeps IDs, filenames, dates,
 and dependency links consistent.
 
 What a project is, and who decides when work becomes one:
-[`.claude/rules/projects.md`](../../rules/projects.md). How the tool behaves
-where `--help` doesn't say:
-[Backlog.md CLI behavior](../../../docs/backlog-md.md).
+[`.claude/rules/projects.md`](../../rules/projects.md).
 
 ## Read the tool's own guide first
 
