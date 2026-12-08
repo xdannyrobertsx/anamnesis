@@ -11,7 +11,7 @@ the CLI, never by editing the markdown: the CLI keeps IDs, filenames, dates,
 and dependency links consistent.
 
 What a project is, and who decides when work becomes one:
-[`.claude/rules/projects.md`](../../rules/projects.md).
+[`.claude/rules/backlog.md`](../../rules/backlog.md).
 
 ## Read the tool's own guide first
 
@@ -55,8 +55,7 @@ Add new statuses before `done`.
 
 ## Working a task
 
-- Sign as your human: `-a @<name>`, where `<name>` is `git config user.name`,
-  lowercased and hyphenated.
+- Sign with `-a @<name>`; the rule above says whose name that is.
 - Record progress and commits with `--append-notes`, and the verdict with
   `--final-summary`, before setting `-s done`.
 

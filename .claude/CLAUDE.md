@@ -50,7 +50,7 @@ a thing unwritten.
   files and point into the docs.
 - **execution state** — `backlog/`:
   status boards and tasks, per
-  [`rules/projects.md`](./rules/projects.md).
+  [`rules/backlog.md`](./rules/backlog.md).
   Knowledge a project produces goes to
   `docs/`; the project links to it.
 - **notes** — `notes/`: exactly that.
