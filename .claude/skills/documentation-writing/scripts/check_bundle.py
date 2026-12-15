@@ -3,6 +3,9 @@
 
 Usage: check_bundle.py [bundle-root]   (default: ./docs)
 
+Refuses (exit 2) a directory that is not a bundle: no index.md, or an
+index.md without `okf_version`. Docs in another format are not checked.
+
 Errors (exit 1):
   - a concept file without frontmatter, or without a non-empty `type`
   - an index.md or log.md with frontmatter (bundle-root index.md may carry
@@ -58,9 +61,17 @@ def prose_lines(body):
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "docs").resolve()
-    if not (root / "index.md").is_file():
-        print(f"error: {root}/index.md not found; not a bundle root")
-        return 1
+    index = root / "index.md"
+    if not index.is_file():
+        print(f"not a bundle: {index} not found; nothing checked")
+        return 2
+    root_fm, _ = split_frontmatter(index.read_text(encoding="utf-8"))
+    if root_fm is None or "okf_version" not in top_level_keys(root_fm):
+        print(
+            f"not a bundle: {index} carries no okf_version; nothing checked. "
+            "The bundle contract does not apply to docs in another format."
+        )
+        return 2
 
     errors, warnings = [], []
     linked = set()

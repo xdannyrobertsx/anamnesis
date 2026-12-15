@@ -1,13 +1,27 @@
 ---
 name: documentation-writing
 description: >-
-  Format contract for a repository's docs/ bundle (OKF v0.2 with local
-  conventions). Use whenever you are about to add, change, or verify a fact
-  in docs/.
+  Format contract for a docs/ bundle (OKF v0.2 with local conventions). Use
+  when you are about to add, change, or verify a fact in a docs/ directory
+  whose index.md carries okf_version, or when creating such a bundle. Does
+  not apply to docs that follow other conventions.
 user-invocable: false
 ---
 
 # Writing to docs/ (the OKF bundle)
+
+## When this applies
+
+Only to a bundle: a `docs/` whose `index.md` carries `okf_version` in its
+frontmatter, or one you are creating because the user asked for it or the
+`begin` workflow is in bundle mode.
+
+If the repository's docs follow other conventions — a site generator,
+another frontmatter scheme, a layout of their own — this contract does not
+apply. Write in their conventions and read no further. Never convert docs
+to this format unasked.
+
+## What the bundle is for
 
 `docs/` is the **canonical** home for how the product works and how to do
 things with it. If a fact is about how the product behaves and would help

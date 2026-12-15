@@ -2,11 +2,13 @@
 
 This repository is a Claude Code plugin:
 `/anamnesis:begin` distills what a
-repository knows into a `docs/` bundle
-that people and agents can find things
-in. Its own [`docs/`](../docs/index.md)
-is such a bundle. Nothing here narrates
-how it came to be - that is git's job.
+repository knows into docs that people
+and agents can find things in — in the
+conventions its docs already follow, or
+as a `docs/` bundle where it has none.
+Its own [`docs/`](../docs/index.md) is
+such a bundle. Nothing here narrates how
+it came to be - that is git's job.
 
 ## Recover before you derive
 

@@ -12,5 +12,5 @@ skill.
 
 ## Plugin
 
-- [Distill a repository with the anamnesis plugin](anamnesis-plugin.md) — Install the anamnesis plugin and run /anamnesis:begin to turn a repository's knowledge into a docs/ bundle.
+- [Distill a repository with the anamnesis plugin](anamnesis-plugin.md) — Install the anamnesis plugin and run /anamnesis:begin to distill a repository's knowledge into its docs.
 - [Agent Plugins format and Claude Code](agent-plugins.md) — What the vendor-neutral Agent Plugins v1.0.0 format requires, and how Claude Code treats a package built to it.

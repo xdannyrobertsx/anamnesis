@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: Distill a repository with the anamnesis plugin
-description: Install the anamnesis plugin and run /anamnesis:begin to turn a repository's knowledge into a docs/ bundle.
+description: Install the anamnesis plugin and run /anamnesis:begin to distill a repository's knowledge into its docs.
 tags: [plugin, claude-code, docs]
 sources:
   - id: repo
@@ -24,6 +24,14 @@ sources:
     resource: a target repository with the plugin installed from GitHub at project scope
     title: claude plugin list and the git diff of its .claude/settings.json
     last_modified: 2026-10-05T00:00:00Z
+  - id: skills
+    resource: .claude/skills/begin/SKILL.md · modes, "What holds in both modes"; .claude/skills/documentation-writing/SKILL.md · "When this applies"; .claude/skills/documentation-writing/scripts/check_bundle.py · main
+    title: the plugin's skill files and bundle checker (this repository)
+    last_modified: 2026-12-15T00:00:00Z
+  - id: conform-run
+    resource: a scratch repository with MkDocs-style docs (four pages, a nav config, a written contribution guide), taken through begin by an agent given the skill file, not through the installed plugin
+    title: one conform-mode run, phases 0 to 5, with no docs build permitted
+    last_modified: 2026-12-15T00:00:00Z
   - id: validate
     resource: a scratch copy of this repository with a broken .claude-plugin/plugin.json
     title: claude plugin validate . (Claude Code 2.1.347)
@@ -40,9 +48,9 @@ sources:
 
 # Distill a repository with the anamnesis plugin
 
-`anamnesis` is a Claude Code plugin that turns what a repository knows into a
-`docs/` bundle in the format this repository's own `docs/` uses, plus agent
-entry points that point into it.
+`anamnesis` is a Claude Code plugin that distills what a repository knows
+into its docs. It audits what the repository claims against what it shows,
+asks what only a person can settle, then writes.
 
 This repository is the plugin. Its root is the plugin root:
 `.claude-plugin/plugin.json` names the plugin and lists its components, which
@@ -53,10 +61,59 @@ live in this repository's own `.claude/`. The same `.claude-plugin/` holds
 
 | Component | File | Name when installed | Does |
 |---|---|---|---|
-| Skill | `.claude/skills/begin/` | `/anamnesis:begin [repo-path]` | The entry point. Audit, propose, ask, write, verify. Runs only when typed. |
-| Skill | `.claude/skills/documentation-writing/` | `anamnesis:documentation-writing` | The `docs/` format contract. Claude loads it whenever it edits `docs/`; hidden from the `/` menu. |
+| Skill | `.claude/skills/begin/` | `/anamnesis:begin [repo-path]` | The entry point. Orient, audit, propose, ask, write, verify. Runs only when typed. |
+| Skill | `.claude/skills/documentation-writing/` | `anamnesis:documentation-writing` | The bundle format contract. Claude loads it when it edits a `docs/` bundle; hidden from the `/` menu. |
 | Agent | `.claude/agents/doc-auditor.md` | `anamnesis:doc-auditor` | Read-only. Audits one slice of a repo and returns a claim ledger. `begin` spawns one per area in larger repos. |
-| Script | `.claude/skills/documentation-writing/scripts/check_bundle.py` | — | Checks a bundle: frontmatter, reserved files, wikilinks, broken links, orphans. |
+| Script | `.claude/skills/documentation-writing/scripts/check_bundle.py` | — | Checks a bundle: frontmatter, reserved files, wikilinks, broken links, orphans. Refuses a directory that isn't one. |
+
+## What it writes
+
+`/anamnesis:begin` settles one of two modes before it audits anything:[^skills]
+
+| The repository has | Mode | It writes |
+|---|---|---|
+| docs with conventions of their own | conform | into those docs, in their structure, file format, navigation, and style |
+| a `docs/` whose `index.md` carries `okf_version` | bundle | more of that bundle |
+| no docs beyond a README and agent instruction files | bundle | a new `docs/` bundle, an agent entry point, and a slimmed README |
+
+A bundle is the format this repository's own `docs/` uses; its contract is
+the `documentation-writing` skill. Conform mode applies none of that
+contract, and the plan it presents tells the user they can have the bundle
+format instead.
+
+Four rules hold in both modes:[^skills]
+
+1. Nothing is written before the user answers the plan and its questions.
+2. A file that existed before the run changes only as a line item the user
+   approved.
+3. No claim is written as fact without evidence in the repository or a
+   person's word. An unanswered claim is marked unconfirmed where it is
+   written.
+4. No verification date or source is claimed for a check that was not made.
+
+Where a repository's pages have no place for sources or review dates,
+provenance goes in the run's final report, not into the pages.[^skills]
+
+One conform-mode run has been observed. It changed four existing files, each
+as an approved line item; kept the pages' own frontmatter keys; marked
+unanswered claims in the block the repository's contribution guide sets
+aside for them; left the navigation config and the pages no line item
+covered as they were; ran neither the format contract nor the bundle check;
+and put provenance in its report.[^conform-run]
+
+**Unconfirmed:** conform mode on docs with no written guide, in a format
+other than markdown, or outside `docs/`, and with the repository's own docs
+build as the check. A run against a repository of each kind would confirm
+it.
+
+**Unconfirmed:** bundle mode end to end with the skill text as it stands. A
+run against a repository with no docs, and one against an existing bundle,
+would confirm it.
+
+The format contract and the bundle check keep to bundles on their own, apart
+from `begin`: the `documentation-writing` skill tells its reader to stop
+unless `docs/index.md` carries `okf_version`, and `check_bundle.py` exits 2
+without checking anything on a directory that isn't a bundle.[^skills]
 
 ## Two names for each component
 
@@ -101,7 +158,7 @@ other by bare name, and to the bundle check by
 ## Run it
 
 From the target repository, run `/anamnesis:begin` (or pass a path). The
-workflow stops after proposing the docs layout and asking its questions, and
+workflow stops after presenting its plan and asking its questions, and
 writes nothing until you answer. Answers that set provenance — when a check
 was made, whether a claim was tested or assumed — are the ones it can't do
 without. It never commits; review the changes yourself.
@@ -136,6 +193,8 @@ without. It never commits; review the changes yourself.
    installed copies.[^cc]
 
 [^repo]: repo, checked with `claude plugin validate`, `claude plugin details`, and a `claude -p --plugin-dir` session listing its agents (Claude Code 2.1.288)
+[^skills]: skills; the checker's refusal was run against a directory whose `index.md` has no `okf_version`
+[^conform-run]: conform-run; checked against the run's `git diff`, which showed no `type`, `sources`, or `okf_version` key in any page
 [^validate]: validate; with a non-string `version` and a missing skill path in `plugin.json`, `claude plugin validate .` failed and listed both errors
 [^manifest]: cc-manifest, sections "Fields", "Path rules", and "How each key combines with its default location"
 [^skills]: cc-skills, sections "Resolve skills that share a name" and "Available string substitutions"
