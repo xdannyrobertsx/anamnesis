@@ -6,13 +6,6 @@ nothing is ever taught<br/>
 only written down and found again.
 </p>
 
-<h3 align="center">⋆｡°✩　form　✩°｡⋆</h3>
-
-<p align="center">
-a <i>hypomnema</i>: a notebook of things<br/>
-already worked out, kept ready to hand.
-</p>
-
 <h3 align="center">⋆｡°✩　plugin　✩°｡⋆</h3>
 
 <p align="center">

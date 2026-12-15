@@ -22,6 +22,9 @@ never restates what `docs/` says.
 
 ## The layout to write
 
+This layout is for a repository that has no agent instruction file. One that
+already has its own is added to where it stands, not rearranged into this.
+
 ```text
 <dir>/AGENTS.md    # the instructions; links into docs/
 <dir>/CLAUDE.md    # one line: @AGENTS.md

@@ -1,19 +1,22 @@
 # anamnesis
 
-This repository is a hypomnema: a
-notebook of things already worked out,
-kept ready to hand so they are found
-rather than derived again. Nothing here
-narrates how it came to be - that is
-git's job.
+This repository is a Claude Code plugin:
+`/anamnesis:begin` distills what a
+repository knows into docs that people
+and agents can find things in — in the
+conventions its docs already follow, or
+as a `docs/` bundle where it has none.
+Its own [`docs/`](../docs/index.md) is
+such a bundle. Nothing here narrates how
+it came to be - that is git's job.
 
 ## Recover before you derive
 
 - Before reasoning from scratch, begin
-  by reading — `docs/`, `notes/`, your
+  by reading — `docs/`, `backlog/`, your
   memory, the traces other minds left.
   Deriving what was already written is
-  not thoroughness; it is the notebook
+  not thoroughness; it is the record
   going unread.
 - Treat what you find as a claim made at
   some moment, not a fact. Verify it
@@ -35,14 +38,20 @@ there and link from elsewhere; a thing
 in the wrong place is lost as surely as
 a thing unwritten.
 
-- **canonical product/business-logic
-  knowledge** —
-  [`docs/`](../docs/index.md), an OKF
-  bundle (markdown + provenance
-  frontmatter, readable in Obsidian,
-  GitHub, or a terminal). Invoke the
-  `documentation-writing` skill for the
-  format contract.
+- **the plugin** — what ships, under
+  which names, and how to change and
+  validate it:
+  [`docs/anamnesis-plugin.md`](../docs/anamnesis-plugin.md).
+  Read it before touching a skill, the
+  agent, or a manifest.
+- **canonical knowledge** —
+  [`docs/`](../docs/index.md): how the
+  plugin works and what it must conform
+  to, as an OKF bundle (markdown +
+  provenance frontmatter, readable on
+  GitHub, in an editor, or a terminal).
+  Invoke the `documentation-writing`
+  skill for the format contract.
 - **harness behavior** —
   [`.claude/rules/`](./rules/):
   path-scoped directives and operational
@@ -53,13 +62,10 @@ a thing unwritten.
   [`rules/backlog.md`](./rules/backlog.md).
   Knowledge a project produces goes to
   `docs/`; the project links to it.
-- **notes** — `notes/`: exactly that.
-  Written by the user or by you; when in
-  doubt, ask.
 - **claude code memory** —
   user/machine-specific and gitignored.
   When you learn something durable about
-  how a product works, it goes in
+  how the plugin works, it goes in
   `docs/`, not memory.
 
 ## Leaving it where it will be found

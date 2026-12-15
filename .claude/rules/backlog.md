@@ -17,7 +17,7 @@ three of:
 
 One-shot fixes are not projects. Open-ended ledgers (QA findings runs,
 tech-debt lists) are not projects either; they accrete, they don't finish.
-Both belong in notes.
+Neither goes on the board.
 
 **The user decides when an endeavor becomes a project.** An agent may point out
 that work looks like one; it never creates a project unasked. Until then, raw

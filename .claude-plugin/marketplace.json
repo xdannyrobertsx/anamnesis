@@ -1,6 +1,6 @@
 {
   "name": "anamnesis",
-  "description": "Plugins from the anamnesis notebook.",
+  "description": "Marketplace for the anamnesis plugin.",
   "owner": {
     "name": "danny"
   },
@@ -8,7 +8,7 @@
     {
       "name": "anamnesis",
       "source": "./",
-      "description": "Distill a repository's knowledge into a docs/ bundle (OKF format) that people and agents can find things in."
+      "description": "Distill a repository's knowledge into docs that people and agents can find things in: in the conventions its docs already follow, or as a docs/ bundle (OKF format) where it has none."
     }
   ]
 }
