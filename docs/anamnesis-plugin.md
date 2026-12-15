@@ -37,8 +37,8 @@ sources:
 # Distill a repository with the anamnesis plugin
 
 `anamnesis` is a Claude Code plugin that turns what a repository knows into a
-`docs/` bundle in this notebook's format, plus agent entry points that point
-into it.
+`docs/` bundle in the format this repository's own `docs/` uses, plus agent
+entry points that point into it.
 
 This repository is the plugin. Its root is the plugin root:
 `.claude-plugin/plugin.json` names the plugin and lists its components, which
