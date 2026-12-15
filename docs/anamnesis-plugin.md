@@ -24,6 +24,10 @@ sources:
     resource: a target repository with the plugin installed from GitHub at project scope
     title: claude plugin list and the git diff of its .claude/settings.json
     last_modified: 2026-10-05T00:00:00Z
+  - id: validate
+    resource: a scratch copy of this repository with a broken .claude-plugin/plugin.json
+    title: claude plugin validate . (Claude Code 2.1.347)
+    last_modified: 2026-12-15T00:00:00Z
   - id: cc-scopes
     resource: https://code.claude.com/docs/en/plugins
     title: Claude Code docs — Plugins overview
@@ -112,13 +116,15 @@ without. It never commits; review the changes yourself.
    `skills/`, `agents/`, `commands/`, `hooks/hooks.json`, `.mcp.json`. Because
    the root is the plugin root, anything placed there ships with the
    plugin.[^manifest]
-3. Validate both manifests; `claude plugin validate .` checks only
-   `marketplace.json` when both files are present:[^repo]
+3. Validate both manifests:[^repo]
 
    ```bash
    claude plugin validate --strict .claude-plugin/plugin.json
    claude plugin validate .
    ```
+
+   `claude plugin validate .` reports errors in `plugin.json` as well as in
+   `marketplace.json`.[^validate]
 4. Check what loads as a plugin from outside this repository, so the project
    copies don't mask it:
    `cd /tmp && claude --plugin-dir <path-to-anamnesis> plugin details anamnesis`.
@@ -130,6 +136,7 @@ without. It never commits; review the changes yourself.
    installed copies.[^cc]
 
 [^repo]: repo, checked with `claude plugin validate`, `claude plugin details`, and a `claude -p --plugin-dir` session listing its agents (Claude Code 2.1.288)
+[^validate]: validate; with a non-string `version` and a missing skill path in `plugin.json`, `claude plugin validate .` failed and listed both errors
 [^manifest]: cc-manifest, sections "Fields", "Path rules", and "How each key combines with its default location"
 [^skills]: cc-skills, sections "Resolve skills that share a name" and "Available string substitutions"
 [^commands]: cc-commands, the command table: `/init` is listed without the **Skill** marker; no `/begin`
