@@ -3,7 +3,7 @@ type: Playbook
 title: Distill a repository with the anamnesis plugin
 description: Install the anamnesis plugin and run /anamnesis:begin to distill a repository's knowledge into its docs.
 tags: [plugin, claude-code, docs]
-generated: { by: anamnesis/0.3.0, at: "2026-12-16T22:37:37Z" }
+generated: { by: anamnesis/0.3.0, at: "2026-12-16T23:15:45Z" }
 sources:
   - id: repo
     resource: ../.claude-plugin/plugin.json
@@ -21,7 +21,7 @@ sources:
     resource: a target repository with the plugin installed from GitHub at project scope
     title: claude plugin list and the git diff of its .claude/settings.json
   - id: skills
-    resource: ../.claude/skills/begin/SKILL.md · modes, "What holds in both modes"; ../.claude/skills/documentation-writing/SKILL.md · "When this applies"; ../.claude/skills/documentation-writing/scripts/check_bundle.py · main
+    resource: ../.claude/skills/begin/SKILL.md · modes, "What holds in both modes", "Where each fact goes"; ../.claude/skills/documentation-writing/SKILL.md · "When this applies"; ../.claude/skills/documentation-writing/scripts/check_bundle.py · main
     title: the plugin's skill files and bundle checker (this repository)
   - id: conform-run
     resource: a scratch repository with MkDocs-style docs (four pages, a nav config, a written contribution guide), taken through begin by an agent given the skill file, not through the installed plugin
@@ -72,7 +72,7 @@ the `documentation-writing` skill. Conform mode applies none of that
 contract, and the plan it presents tells the user they can have the bundle
 format instead.
 
-Four rules hold in both modes:[^skills]
+Five rules hold in both modes:[^skills]
 
 1. Nothing is written before the user answers the plan and its questions.
 2. A file that existed before the run changes only as a line item the user
@@ -81,6 +81,21 @@ Four rules hold in both modes:[^skills]
    person's word. An unanswered claim is marked unconfirmed where it is
    written.
 4. No verification date or source is claimed for a check that was not made.
+5. In a source file, only comments change, and only those a line item
+   covers.
+
+In both modes, every fact the audit finds is sorted by where a reader will
+need it before anything is drafted:[^skills]
+
+| The fact is | It goes |
+|---|---|
+| obvious to anyone reading the code | nowhere |
+| not obvious, and about one place in the code | a comment there, in the file's own style |
+| about several places, or about using, setting up, or running the repository | the docs |
+
+A comment holds only what is settled by the code or by a person. An
+unanswered question about intent goes in the report, not into the
+code.[^skills]
 
 Where a repository's pages have no place for sources or review dates,
 provenance goes in the run's final report, not into the pages.[^skills]
@@ -96,6 +111,10 @@ and put provenance in its report.[^conform-run]
 other than markdown, or outside `docs/`, and with the repository's own docs
 build as the check. A run against a repository of each kind would confirm
 it.
+
+**Unconfirmed:** the sort and the comments it proposes. No run has
+exercised them; a run against a repository whose code holds a non-obvious
+limit or workaround would confirm it.
 
 **Unconfirmed:** bundle mode end to end with the skill text as it stands. A
 run against a repository with no docs, and one against an existing bundle,

@@ -3,8 +3,10 @@ name: begin
 description: >-
   Distill a repository's knowledge into its docs. Audits what the repo claims
   against what it shows, asks the user what only a person can settle, then
-  writes: in the conventions the repo's docs already follow, or as a docs/
-  bundle (OKF format) with agent entry points where it has none.
+  writes each fact where a reader will need it: in the conventions the
+  repo's docs already follow, or as a docs/ bundle (OKF format) with agent
+  entry points where it has none; and as a comment beside the one piece of
+  code a fact is about.
 argument-hint: "[repo-path]"
 disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/../documentation-writing/scripts/check_bundle.py *)
@@ -46,6 +48,9 @@ Format belongs to the repository. These do not:
 4. **No check is claimed that was not made.** A verification date or a cited
    source is written only for facts checked on that date — by you in this
    session, or by the user, who told you when.
+5. **In code, only comments change.** A source file gets the comments its
+   approved line items cover and nothing else: no code, no formatting, no
+   comment outside a line item.
 
 ## Phase 0 — Orient
 
@@ -105,7 +110,7 @@ plainest thing consistent with what is there.
 
 Build a claim ledger: every claim the repo's prose makes and every fact its
 code shows, each marked `confirmed`, `contradicted`, `code-only`,
-`needs-person`, or `stale-risk`, with evidence cited as `path · symbol`.
+`obvious`, `needs-person`, or `stale-risk`, with evidence cited as `path · symbol`.
 
 - **Small repo** (a handful of locally written files): audit it yourself.
 - **Larger repo**: split it into areas and spawn one `doc-auditor` subagent
@@ -122,9 +127,35 @@ Keep the ledger in your scratchpad, not in the repository.
 
 ## Phase 2 — Propose the shape
 
+### Where each fact goes (both modes)
+
+Before drafting anything, sort every entry in the ledger by where a reader
+will need it:
+
+| The fact is | It goes |
+|---|---|
+| `obvious`: anyone reading that code sees it unaided | nowhere: written down, it only repeats the code and goes stale when the code changes |
+| not obvious, and about one place in the code | a comment at that place |
+| about several places, or about using, setting up, or running the repository | the docs |
+
+An answer from the user in phase 3 is sorted the same way: why one function
+does what it does belongs beside that function.
+
+A comment says what the code can't: why, intent a person confirmed, units,
+limits, invariants, traps. It never says what the next line does. Write one
+only for what is settled, by the code's evidence or a person's word. An
+unanswered question about intent stays out of the code and goes in the
+report: a comment reads as the author's intent, so a guess written there is
+the most trusted kind of wrong. Comment only locally written code, never
+vendored or generated code.
+
+Each comment is its own line item in the plan: the file, the symbol, and the
+comment's text. The mode's plan below is drafted from the facts sorted to
+the docs.
+
 ### Bundle mode
 
-From the ledger, draft the concept map: the `docs/` files you would write,
+From the facts sorted to the docs, draft the concept map: the `docs/` files you would write,
 one line each with its `type` (`Reference` or `Playbook`) and description,
 grouped as they would appear in `docs/index.md`. Organize by what a reader
 opens a doc to learn or do, not by the old README's headings.
@@ -150,8 +181,8 @@ From the ledger, draft a change list against the docs as they stand:
 
 - **Corrections** — for each `contradicted` or stale claim: the page, what it
   says, what the repository shows. Which side is right is the user's call.
-- **Additions to existing pages** — `code-only` facts that belong on a page
-  that already covers their subject.
+- **Additions to existing pages** — facts sorted to the docs that belong on
+  a page that already covers their subject.
 - **New pages** — knowledge with no home. For each: its path under their
   organization, its format, and how it is made reachable under their
   navigation.
@@ -192,7 +223,8 @@ Present, in one message:
    are statements in the plan, not questions.
 5. Any checks you could run yourself if the user permits them. In conform
    mode that includes the repository's own docs build, link check, or
-   linter.
+   linter. Where the plan adds comments, it includes the repository's linter
+   or tests for those files.
 
 Then **stop and wait**. Do not write to the repository in this turn. If the
 user can't answer now, ask where the ledger should be kept until they can;
@@ -241,6 +273,9 @@ before writing.
 
 ### Both
 
+Write each approved comment in the file's own comment style: its syntax,
+docstring or inline form, voice, and line width. Change nothing around it.
+
 Don't commit. Leave the changes for the user to review.
 
 ## Phase 5 — Verify
@@ -254,7 +289,10 @@ Don't commit. Leave the changes for the user to review.
      don't fix — failures in pages you didn't touch. With no check to run,
      confirm by reading that every link you wrote resolves and every new
      page is reachable through their navigation.
-2. Cold read: spawn a `general-purpose` subagent with no context from this
+2. Comments: confirm that the diff of every source file you changed adds or
+   changes comment lines and nothing else. Run the repository's linter or
+   tests for those files if the user permitted it in phase 3.
+3. Cold read: spawn a `general-purpose` subagent with no context from this
    conversation. Give it only the repository path and one realistic task a
    newcomer would have (for example, "get set up and confirm access"). Tell it
    to use only `README.md`, the entry point, and the docs, and to report every
@@ -264,7 +302,8 @@ Don't commit. Leave the changes for the user to review.
 
 ## Report
 
-End with: the mode; the files written or changed; the check result; what
+End with: the mode; the files written or changed, with each comment by file
+and symbol; the check result; what
 the cold read found and what you fixed; every claim left unconfirmed and
 where it is marked; and anything the user still has to decide. In conform
 mode, where the pages have no place for provenance, add it here: for each

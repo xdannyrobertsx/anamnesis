@@ -111,6 +111,12 @@ the template below).
   its `generated` (see Provenance below).
 - A new concept goes in a new file next to its siblings, linked from the
   appropriate `index.md`.
+- A fact that anyone reading the code sees unaided goes nowhere: a page that
+  repeats the code adds nothing, and goes stale when the code changes.
+- A fact that isn't obvious and is about one place in the code goes in a
+  comment there, in the file's own style, not in `docs/`; a page may link to
+  the file. `docs/` holds what spans several places, and how to use, set up,
+  or run the thing.
 - Keep the `type` vocabulary small: **`Reference`** (how something works) and
   **`Playbook`** (how to do something). OKF has no central type registry; don't
   mint new types casually.
