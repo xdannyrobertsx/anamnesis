@@ -140,6 +140,10 @@ Also draft:
 - **The README**: a short landing page — what this is, and a link to
   `docs/index.md`. Every fact it holds moves into `docs/`.
 
+Extending a bundle that declares an older `okf_version` than the contract's:
+the version bump is its own line item, with the `resource` paths it makes
+you rewrite. Without that line item, the bundle keeps its version.
+
 ### Conform mode
 
 From the ledger, draft a change list against the docs as they stand:
@@ -204,11 +208,14 @@ before writing.
 ### Bundle mode
 
 1. Load the `documentation-writing` skill and follow it exactly.
-2. Write `docs/index.md` (with `okf_version: "0.2"`), each concept file, and
-   area `index.md` files as the approved map says.
-3. Provenance: a `last_modified` date only for facts checked on that date.
-   Anything still unanswered is written as `**Unconfirmed:**` with what
-   would confirm it.
+2. Write `docs/index.md` (with the contract's bundle metadata:
+   `okf_version: "0.3"`, a `title`, and a `description`), each concept file,
+   and area `index.md` files as the approved map says.
+3. Provenance, as the contract's Provenance section says: `generated` on
+   every page you write, and no `verified` event for your own writing. A
+   page gets a `human:` event only when the user says they checked every
+   claim on it, and when. Anything still unanswered is written as
+   `**Unconfirmed:**` with what would confirm it.
 4. Write the entry point and slim the README as approved. Delete superseded
    docs the user approved removing; don't annotate them.
 

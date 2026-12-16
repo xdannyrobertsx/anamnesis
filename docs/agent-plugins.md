@@ -7,27 +7,23 @@ sources:
   - id: ap-spec
     resource: https://agent-plugins.org/specification
     title: Agent Plugins Specification v1.0.0 (status Published)
-    last_modified: 2026-10-05T00:00:00Z
   - id: ap-clients
     resource: https://agent-plugins.org/compatible-clients
     title: Agent Plugins — Compatible clients
-    last_modified: 2026-10-05T00:00:00Z
   - id: as-spec
     resource: https://agentskills.io/specification
     title: Agent Skills specification
-    last_modified: 2026-10-05T00:00:00Z
   - id: probe
     resource: local probes with Claude Code 2.1.288 and skills-ref @ agentskills/agentskills 69ef37e
     title: claude plugin validate/details/list on an Agent Plugins-only package; skills-ref validate on this repo's skills
-    last_modified: 2026-10-05T00:00:00Z
 ---
 
 # Agent Plugins format and Claude Code
 
 Agent Plugins is a vendor-neutral package format for skills and MCP servers.
-Version 1.0.0 is published at agent-plugins.org.[^spec] Clients listed as
+Version 1.0.0 is published at agent-plugins.org.[^ap-spec] Clients listed as
 compatible: Cursor, GitHub Copilot, ChatGPT & Codex, Kiro, Hermes Agent.
-Claude Code is not listed.[^clients]
+Claude Code is not listed.[^ap-clients]
 
 ## What a conformant package is
 
@@ -45,28 +41,28 @@ Claude Code is not listed.[^clients]
   and `name` (1–64 chars: lowercase letters, digits, `-`, `.`). Optional:
   `version`, `description`, `author`, `homepage`, `repository`, `license`,
   `keywords`, `extensions`. Any other top-level field is reported and
-  ignored; other schema violations reject the plugin.[^spec]
+  ignored; other schema violations reject the plugin.[^ap-spec]
 - **Fixed locations:** clients discover components only at `skills/` and
   `mcp.json`. `plugin.json` cannot point elsewhere or declare components
-  inline.[^spec]
+  inline.[^ap-spec]
 - **Two component types:** skills and MCP servers. Clients ignore any other
-  type; there is no portable subagent, hook, or command.[^spec]
+  type; there is no portable subagent, hook, or command.[^ap-spec]
 - **Skills** must conform to the Agent Skills specification. A
-  non-conforming skill is skipped, not loaded.[^spec]
+  non-conforming skill is skipped, not loaded.[^ap-spec]
 - **Paths** supplied by the package stay inside the plugin root; configured
-  plugin-relative paths start with `./`.[^spec]
+  plugin-relative paths start with `./`.[^ap-spec]
 - **Client-specific data** goes under `extensions` keyed by reverse-domain
   namespace, and client-owned files in a top-level directory named exactly
-  that namespace.[^spec]
+  that namespace.[^ap-spec]
 - Installation, distribution, marketplaces, enablement, and updates are
-  outside the format.[^spec]
+  outside the format.[^ap-spec]
 
 ## Agent Skills frontmatter
 
 Allowed fields: `name` (required; lowercase letters, digits, hyphens; ≤64),
 `description` (required; ≤1024), `license`, `compatibility` (≤500),
 `metadata` (string-to-string map), `allowed-tools` (experimental,
-space-separated).[^as] The reference validator rejects anything else:
+space-separated).[^as-spec] The reference validator rejects anything else:
 
 ```text
 skills-ref validate <skill-dir>
@@ -101,7 +97,7 @@ over a single `skills/` tree.[^probe]
 `metadata` map, which is the spec-sanctioned place for client-specific skill
 properties.
 
-[^spec]: ap-spec, sections 4–7 and the plugin-authors pages (manifest, skills, client extensions)
-[^clients]: ap-clients
-[^as]: as-spec, section "Frontmatter"
+[^ap-spec]: ap-spec, sections 4–7 and the plugin-authors pages (manifest, skills, client extensions)
+[^ap-clients]: ap-clients
+[^as-spec]: as-spec, section "Frontmatter"
 [^probe]: probe

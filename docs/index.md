@@ -1,5 +1,7 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: anamnesis
+description: How the anamnesis Claude Code plugin works, how to change and validate it, and the formats it must conform to. Read it before changing the plugin.
 ---
 
 # docs
