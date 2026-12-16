@@ -25,7 +25,13 @@ Give every item exactly one status:
 
 - `confirmed` — the code or config in the repo shows it. Cite the evidence.
 - `contradicted` — the repo shows something different. Cite both sides.
-- `code-only` — the code shows it and no prose mentions it.
+- `code-only` — the code shows it and no prose mentions it, and either
+  someone needs it to use, set up, or run the repository (an entry point, a
+  command, a required setting, a name a user must type), however plainly the
+  code shows it; or a reader of that code would not see it unaided (a
+  reason, a limit, a trap, an interaction with code elsewhere).
+- `obvious` — the code shows it plainly, and only someone already reading
+  that code needs it. Writing it down would only repeat the code.
 - `needs-person` — the repo can't settle it. That includes anything about
   intent (by design, known quirk, or bug), anything that depends on an
   external system (an account, a network, a service's live behavior), when a
