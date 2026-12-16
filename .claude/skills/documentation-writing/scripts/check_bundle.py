@@ -17,7 +17,8 @@ Errors (exit 1):
 Warnings (exit 0):
   - a .md file with no frontmatter (OKF consumers skip it: not a concept)
   - a concept file no index.md links to (a deprecated one may go unlisted)
-  - a `resource` path that does not exist where OKF v0.3 resolves it
+  - a `resource` path, alone or before ` · symbol`, that does not exist
+    where OKF v0.3 resolves it
 Paths starting with `.` are not part of a bundle and are not read.
 Stdlib only, so it runs anywhere python3 does.
 """
@@ -32,7 +33,7 @@ FENCE = re.compile(r"^(```|~~~)")
 INLINE_CODE = re.compile(r"`[^`]*`")
 FOOTNOTE_DEF = re.compile(r"^\[\^([^\]\s]+)\]:")
 FOOTNOTE_REF = re.compile(r"\[\^([^\]\s]+)\](?!:)")
-SOURCE_ID = re.compile(r"^\s*(?:-\s+)?id:\s*(.+?)\s*$")
+SOURCE_ID = re.compile(r"""(?:^|[\s{,])id:\s*("[^"]*"|'[^']*'|[^\s,}#]+)""")
 RESOURCE = re.compile(r"^\s*(?:-\s+)?resource:\s*(.+?)\s*$")
 SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
@@ -48,12 +49,21 @@ def split_frontmatter(text):
     return None, text  # unterminated block counts as no frontmatter
 
 
+def scalar(value):
+    """A one-line YAML scalar without its quotes or trailing comment."""
+    value = value.strip()
+    if value[:1] in ("'", '"'):
+        end = value.find(value[0], 1)
+        return value[1:end] if end > 0 else value[1:]
+    return re.sub(r"(^|\s)#.*$", "", value).strip()
+
+
 def top_level_keys(fm_lines):
     keys = {}
     for line in fm_lines:
         m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if m:
-            keys[m.group(1)] = m.group(2).strip().strip("\"'")
+            keys[m.group(1)] = scalar(m.group(2))
     return keys
 
 
@@ -121,19 +131,28 @@ def main():
                 if not resolve(root, path, superseded.split("#", 1)[0]).is_file():
                     errors.append(f"{rel}: superseded_by target missing -> {superseded}")
             for line in fm:
-                m = SOURCE_ID.match(line)
-                if m:
-                    source_ids.add(m.group(1).strip("\"'"))
+                for value in SOURCE_ID.findall(line):  # block or flow style
+                    source_ids.add(value.strip("\"'"))
                 m = RESOURCE.match(line)
                 if m:
-                    value = m.group(1).strip("\"'")
-                    if SCHEME.match(value) or re.search(r"\s", value):
-                        continue  # URL or scope descriptor
-                    if not resolve(root, path, value).exists():
-                        warnings.append(
-                            f"{rel}: resource {value} does not exist; a path "
-                            "without a leading / resolves from this file's directory"
-                        )
+                    value = scalar(m.group(1))
+                    if not re.search(r"\s", value):
+                        cites = [value]
+                    else:  # `path · symbol` citations, `;`-separated
+                        cites = [
+                            c.split(" · ", 1)[0].strip()
+                            for c in value.split(";")
+                            if " · " in c
+                        ]
+                    for cite in cites:
+                        target = cite.split("#", 1)[0]
+                        if not target or SCHEME.match(target) or re.search(r"\s", target):
+                            continue  # URL or scope descriptor
+                        if not resolve(root, path, target).exists():
+                            warnings.append(
+                                f"{rel}: resource {target} does not exist; a path "
+                                "without a leading / resolves from this file's directory"
+                            )
 
         defined, used = {}, set()
         for line in prose_lines(body):

@@ -111,8 +111,11 @@ the template below).
   its `generated` (see Provenance below).
 - A new concept goes in a new file next to its siblings, linked from the
   appropriate `index.md`.
-- A fact that anyone reading the code sees unaided goes nowhere: a page that
-  repeats the code adds nothing, and goes stale when the code changes.
+- A fact someone needs to use, set up, or run the thing goes in `docs/`,
+  however plainly the code shows it: that reader isn't reading the code.
+- Any other fact that anyone reading the code sees unaided goes nowhere: a
+  page that repeats the code adds nothing, and goes stale when the code
+  changes.
 - A fact that isn't obvious and is about one place in the code goes in a
   comment there, in the file's own style, not in `docs/`; a page may link to
   the file. `docs/` holds what spans several places, and how to use, set up,
@@ -133,7 +136,7 @@ sources:
   - id: <short key, used by footnotes>
     resource: <URL, path relative to this file, or scope descriptor>
     title: <human name of the source, with the version checked if it has one>
-generated: { by: anamnesis/0.3.0, at: "2026-12-16T22:37:37Z" }
+generated: { by: anamnesis/<version>, at: "<now, in UTC: YYYY-MM-DDTHH:MM:SSZ>" }
 ---
 ```
 
@@ -202,7 +205,8 @@ into a wrong thing that gets trusted.
 
 1. Ensure the concept is linked from its `index.md`, annotated with its
    frontmatter `description`.
-2. Run the bundle check and fix every error:
+2. Run the bundle check and fix every error, and every warning about a page
+   you wrote: a page it calls "not a concept" is one OKF consumers skip.
    `python3 "${CLAUDE_SKILL_DIR}/scripts/check_bundle.py" docs`
 3. Don't duplicate the fact into an instruction file or memory — those point
    here. An instruction file may earn a one-line pointer at most.

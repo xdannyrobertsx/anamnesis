@@ -3,7 +3,7 @@ type: Playbook
 title: Distill a repository with the anamnesis plugin
 description: Install the anamnesis plugin and run /anamnesis:begin to distill a repository's knowledge into its docs.
 tags: [plugin, claude-code, docs]
-generated: { by: anamnesis/0.3.0, at: "2026-12-16T23:15:45Z" }
+generated: { by: anamnesis/0.3.0, at: "2026-12-16T23:28:12Z" }
 sources:
   - id: repo
     resource: ../.claude-plugin/plugin.json
@@ -89,9 +89,12 @@ need it before anything is drafted:[^skills]
 
 | The fact is | It goes |
 |---|---|
-| obvious to anyone reading the code | nowhere |
+| about using, setting up, or running the repository | the docs, however plainly the code shows it |
+| obvious to anyone reading the code, and needed by nobody else | nowhere |
 | not obvious, and about one place in the code | a comment there, in the file's own style |
-| about several places, or about using, setting up, or running the repository | the docs |
+| not obvious, and about several places | the docs |
+
+The first row that fits wins.
 
 A comment holds only what is settled by the code or by a person. An
 unanswered question about intent goes in the report, not into the

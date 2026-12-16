@@ -134,9 +134,14 @@ will need it:
 
 | The fact is | It goes |
 |---|---|
-| `obvious`: anyone reading that code sees it unaided | nowhere: written down, it only repeats the code and goes stale when the code changes |
+| about using, setting up, or running the repository | the docs, however plainly the code shows it |
+| `obvious`: anyone reading that code sees it unaided, and nobody else needs it | nowhere: written down, it only repeats the code and goes stale when the code changes |
 | not obvious, and about one place in the code | a comment at that place |
-| about several places, or about using, setting up, or running the repository | the docs |
+| not obvious, and about several places | the docs |
+
+The first row that fits wins. Obvious means obvious to someone already
+reading that code; the person who needs the run command reads the docs so
+they don't have to.
 
 An answer from the user in phase 3 is sorted the same way: why one function
 does what it does belongs beside that function.
@@ -240,9 +245,11 @@ before writing.
 ### Bundle mode
 
 1. Load the `documentation-writing` skill and follow it exactly.
-2. Write `docs/index.md` (with the contract's bundle metadata:
-   `okf_version: "0.3"`, a `title`, and a `description`), each concept file,
-   and area `index.md` files as the approved map says.
+2. Write `docs/index.md` (in a new bundle, with the contract's bundle
+   metadata: `okf_version: "0.3"`, a `title`, and a `description`), each
+   concept file, and area `index.md` files as the approved map says. An
+   existing bundle's `docs/index.md` keeps the frontmatter it has, its
+   `okf_version` included, unless an approved line item changes it.
 3. Provenance, as the contract's Provenance section says: `generated` on
    every page you write, and no `verified` event for your own writing. A
    page gets a `human:` event only when the user says they checked every
@@ -281,8 +288,11 @@ Don't commit. Leave the changes for the user to review.
 ## Phase 5 — Verify
 
 1. Check the result:
-   - **Bundle mode**: run the bundle check and fix every error:
+   - **Bundle mode**: run the bundle check:
      `python3 ${CLAUDE_SKILL_DIR}/../documentation-writing/scripts/check_bundle.py <repo>/docs`
+     Fix every error, and every warning, about a page you wrote or were
+     approved to change. Report — don't fix — errors in pages no line item
+     covers.
    - **Conform mode**: do not run the bundle check; it tests a format these
      docs don't use. Run the repository's own docs check if the user
      permitted one in phase 3, fix what your changes broke, and report —
