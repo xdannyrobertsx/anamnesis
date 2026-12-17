@@ -37,7 +37,8 @@ two modes, and phase 0 settles which one this run is in:
 Format belongs to the repository. These do not:
 
 1. **Nothing is written before the user answers.** Phases 0 to 2 can run
-   without them; phase 3 needs them. A run that fills in what only a person
+   without them, except that the harness's memory is read only with the
+   user's permission (phase 0); phase 3 needs them. A run that fills in what only a person
    knows is worse than no run at all, because its guesses will be trusted.
 2. **A file that existed before the run changes only as an approved line
    item.** Every edit, move, rename, or deletion of an existing file is
@@ -62,14 +63,40 @@ Format belongs to the repository. These do not:
    the repository's docs, `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, and
    notes directories. The docs are not always in `docs/`: follow the README,
    a docs-generator config, and the CI to wherever they live.
-3. Separate locally written content from vendored or generated content
+3. Ask before reading the harness's memory. A coding harness may keep memory
+   for the target outside the repository: notes saved across sessions,
+   private to the user running you, and invisible to their teammates. It can
+   hold what the repository knows and nowhere writes down.
+   - Find the folder you would read, and how you know it: the harness names
+     it in your context as its memory for the target; you worked it out from
+     the harness's settings and layout
+     ([references/harness-memory.md](references/harness-memory.md) has the
+     ones this skill knows); or you don't know. A folder the harness names
+     for the session's own project is the target's only when the target is
+     that project.
+   - If the folder doesn't exist or holds no files, there is no memory: say
+     so and go on without asking. Checking that is not reading it; listing
+     what it holds is.
+   - Otherwise ask, in one question, whether you may read the memory in that
+     folder and whether it is the right one, saying how you know it. If you
+     don't know the folder, ask where it is, or whether there is one.
+   - Ask it as soon as you know the folder, and end your turn there: the
+     audit and the plan wait for the answer, so the user reviews one plan,
+     with or without the memory in it. Read only the folder the user
+     confirms; listing it counts as reading it. If they decline, go on
+     without it.
+   - The harness may already have put some of that memory into your
+     context, such as an index it loads at the start of every session.
+     Until the user says yes, use none of it: not as evidence, not as a
+     lead, not in a question.
+4. Separate locally written content from vendored or generated content
    (dependency trees, downloaded skills or plugins, build output, reference
    pages generated from source). Audit only the first unless the user says
    otherwise, and say what you skipped. Describe skipped content by what
    identifies it — a directory, a marker file, a file count — never by values
    you didn't read. Reading one marker file doesn't tell you what the other
    twenty say.
-4. Settle the mode:
+5. Settle the mode:
    - `docs/index.md` carries `okf_version` → **bundle**; you extend it.
    - There are no docs beyond the README and agent instruction files →
      **bundle**; you create `docs/`.
@@ -118,6 +145,16 @@ code shows, each marked `confirmed`, `contradicted`, `code-only`,
   single message so they run in parallel. Give each one its slice, the
   repository root, and anything it must skip. Merge their ledgers and
   deduplicate the questions.
+
+If the user let you read the harness's memory, audit it yourself. Each memory
+that states something about the target repository is a claim in the ledger:
+its source is `memory · <file>`, with when it was written if the memory
+records that. A memory is not a person's word; it is a note made at some
+moment, often by an agent. Check it against the repository like any other
+claim. The repository can confirm or contradict it; the memory alone never
+confirms it, so one the repository can't settle is `needs-person`, and one
+tied to something that changes on its own is `stale-risk`. Memories about
+the user, or about other repositories, stay out of the ledger.
 
 Existing docs are the richest source of claims, and in conform mode they are
 also where corrections will land: the ledger keeps the page and heading each
@@ -213,6 +250,10 @@ Present, in one message:
    can correct a misreading; and one line saying they can have the bundle
    format instead.
 2. The plan from phase 2. Every change to an existing file is its own line.
+   So is each memory anything would be written from: one line per memory,
+   naming it and saying what would be written from it and where. The memory
+   is private to the user, so nothing is written from it unless they approve
+   that line.
 3. Every `contradicted` item, with both sides.
 4. The `needs-person` questions, batched, sharp, and answerable in a line:
    intent, audience, when a check was last made and by whom, whether a claim
@@ -312,8 +353,10 @@ Don't commit. Leave the changes for the user to review.
 
 ## Report
 
-End with: the mode; the files written or changed, with each comment by file
-and symbol; the check result; what
+End with: the mode; whether the harness's memory was read, from which folder,
+and which memories were written into the repository, which the user may now
+want to remove from memory; the files written or changed, with each comment
+by file and symbol; the check result; what
 the cold read found and what you fixed; every claim left unconfirmed and
 where it is marked; and anything the user still has to decide. In conform
 mode, where the pages have no place for provenance, add it here: for each

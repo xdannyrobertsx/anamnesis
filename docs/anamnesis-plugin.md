@@ -3,7 +3,7 @@ type: Playbook
 title: Distill a repository with the anamnesis plugin
 description: Install the anamnesis plugin and run /anamnesis:begin to distill a repository's knowledge into its docs.
 tags: [plugin, claude-code, docs]
-generated: { by: anamnesis/0.3.0, at: "2026-12-16T23:28:12Z" }
+generated: { by: anamnesis/0.4.0, at: "2026-12-17T21:51:01Z" }
 sources:
   - id: repo
     resource: ../.claude-plugin/plugin.json
@@ -35,6 +35,12 @@ sources:
   - id: cc-plugins
     resource: https://code.claude.com/docs/en/plugins/create-marketplace
     title: Claude Code docs — Create a marketplace
+  - id: harness-memory
+    resource: ../.claude/skills/begin/references/harness-memory.md
+    title: where harnesses keep memory for a repository (this repository)
+  - id: memory-run
+    resource: a scratch repository (a word-count script, a test, a fixture generator) whose memory folder, set by autoMemoryDirectory in its .claude/settings.local.json, held two memories about it, one about the user, and one about another repository; begin loaded with --plugin-dir, once in a session started in a second repository with the target added by --add-dir, and once in a session started in the target; and a second scratch repository with nothing in its memory folder
+    title: three bundle-mode runs of begin (Claude Code 2.1.352), one through phase 5; that one began before phase 0 said to end the turn at the memory question and to use no memory already in context
 ---
 
 # Distill a repository with the anamnesis plugin
@@ -128,6 +134,49 @@ from `begin`: the `documentation-writing` skill tells its reader to stop
 unless `docs/index.md` carries `okf_version`, and `check_bundle.py` exits 2
 without checking anything on a directory that isn't a bundle.[^skills]
 
+## The harness's memory
+
+A coding harness can keep memory for a repository outside it: notes private
+to the person running `begin`, which their teammates can't see. `begin`
+reads it only with that person's permission:[^skills]
+
+1. In phase 0 it names the folder it would read and how it knows it: the
+   harness named it, it was worked out from the harness's settings and
+   layout, or it is unknown and the user is asked. Then it stops until the
+   user answers. Until they say yes, it uses none of that memory, including
+   any the harness already loaded into its context.
+2. A memory about the target becomes a claim in the ledger, checked against
+   the repository like any other. The memory alone never confirms it.
+   Memories about the user, or about other repositories, stay out.
+3. Each memory anything would be written from is its own line item in the
+   phase 3 plan. The report lists the memories written into the repository,
+   so the user can remove them from memory.
+
+The target need not be the session's own project. The layouts `begin` can
+work a folder out from are in
+[`references/harness-memory.md`](../.claude/skills/begin/references/harness-memory.md).
+The one that shapes this step: Claude Code names, in a session's context,
+the memory folder of the session's own project only, not of a directory
+added with `--add-dir`.[^harness-memory]
+
+Three runs have been observed: two against a repository whose memory held
+two facts about it, and one against a repository with no memory.[^memory-run]
+
+- **Started in another repository, with the target added:** `begin` found
+  the folder from the target's `autoMemoryDirectory`, said Claude Code may
+  not be using it, and stopped. Once allowed, it put the two repository
+  memories in the ledger, left the other two out, and listed each of the two
+  as its own line item. With one approved and one declined, only the
+  approved one's content was written.
+- **Started in the target:** it proposed the folder its context named, and
+  stopped. Declined, it planned from the repository alone.
+- **No memory:** the folder its context named held no files. It said so and
+  went on without asking.
+
+**Unconfirmed:** the memory step in conform mode. It sits in phases 0, 1, and
+3, which both modes share, but no conform-mode run has exercised it. Also
+unconfirmed: a harness other than Claude Code.
+
 ## Two names for each component
 
 - **Installed as a plugin** (any other repository), components carry the
@@ -214,4 +263,6 @@ without. It never commits; review the changes yourself.
 [^cc-commands]: cc-commands, the command table: `/init` is listed without the **Skill** marker; no `/begin`
 [^install]: install; `claude plugin list` showed `anamnesis@anamnesis`, Scope: project, enabled
 [^cc-scopes]: cc-scopes, section "Understand install scopes"
+[^harness-memory]: harness-memory; the context of a Claude Code 2.1.352 session was asked for every memory folder it names, with and without a second repository added
+[^memory-run]: memory-run; the written files were checked for the declined memory's content and passed the bundle check
 [^cc-plugins]: cc-plugins, sections "Create a marketplace" and "Test an edit to a plugin"; `--plugin-dir` from the "Create a plugin" page
