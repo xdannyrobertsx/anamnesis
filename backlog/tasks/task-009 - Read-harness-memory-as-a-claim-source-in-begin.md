@@ -5,7 +5,7 @@ status: review
 assignee:
   - '@danny'
 created_date: '2026-12-15T19:54:43Z'
-updated_date: '2026-12-17T21:53:02Z'
+updated_date: '2026-12-17T23:09:13Z'
 labels: []
 dependencies: []
 references:
@@ -28,7 +28,7 @@ Decided:
 - The skill text stays harness-neutral ("the harness's memory for this repository, if it has one"), in line with TASK-005. In Claude Code the memory directory was observed at `~/.claude/projects/<repo-slug>/memory/`, and `autoMemoryDirectory` (user, project, local, or managed settings) can move it.
 - `begin` reads memory only after the user gives permission (danny, 2026-12-17).
 - Reading is not limited to the session's own project: the target can be another repository open in the same session, such as one added with `/add-dir` in Claude Code (danny, 2026-12-17).
-- The permission question is also where the folder is settled (danny, 2026-12-17). `begin` proposes the folder it would read and how it knows it (the harness named it, it was derived from the target's settings, or it is unknown and the user is asked), and reads only the folder the user confirms. Harness-specific layouts are not in SKILL.md. The Claude Code layout is in `.claude/skills/begin/references/harness-memory.md`, which ships with the skill so a run in another repository can read it; `docs/anamnesis-plugin.md` describes the step and links there. Placing it in a references file, not in the docs page, departs from what was agreed and awaits danny's review.
+- The permission question is also where the folder is settled (danny, 2026-12-17). `begin` proposes the folder it would read and how it knows it (the harness named it, it was derived from the target's settings, or it is unknown and the user is asked), and reads only the folder the user confirms. Harness-specific layouts are not in SKILL.md. The Claude Code layout is in `.claude/skills/begin/references/harness-memory.md`, which ships with the skill so a run in another repository can read it; `docs/anamnesis-plugin.md` describes the step and links there. It stays in the references file, not the docs page (danny, 2026-12-17).
 
 Observed (Claude Code 2.1.352): a session's context names the memory folder of the session's own project only, not of a directory added with `--add-dir`, even with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`. For any other target, `begin` works the folder out or asks.
 
